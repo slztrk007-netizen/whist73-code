@@ -1,0 +1,24 @@
+PASS  AT01 card code round trip and invalid code
+PASS  AT02 hand rejects duplicates and returns read-only list
+PASS  AT03 follow-suit rule rejects a revoke
+PASS  AT04 follow-suit rule allows any card when void
+PASS  AT05 highest trump wins the trick
+PASS  AT06 highest card of led suit wins without trump
+PASS  AT07 short and long scoring (boundaries 6, 7, 13)
+PASS  AT08 scoring rejects impossible trick counts
+PASS  AT09 deal: 13 cards each, 52 unique, trump in dealer hand
+PASS  AT10 playing out of turn is rejected without changes
+PASS  AT11 illegal card is rejected without changes
+PASS  AT12 polymorphism: selectCard through Player reference
+PASS  AT13 both strategies always return a legal card
+PASS  AT14 basic strategy does not overtake its partner
+PASS  AT15 full hand: 13 tricks, totals add up, score applied
+PASS  AT16 repeated hands until the game is won
+PASS  AT17 save/load round trip with Unicode name mid-hand
+PASS  AT18 malformed files are rejected with a message
+PASS  AT19 missing file reported as NoSuchFileException
+PASS  AT20 failed save keeps the previous file
+PASS  AT21 empty / too long player name rejected
+
+21 passed, 0 failed, 21 total
+Built whist.jar - start it with: java -jar whist.jar

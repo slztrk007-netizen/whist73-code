@@ -1,0 +1,14 @@
+# Whist save file - UTF-8 - do not edit by hand
+format=CS2001-WHIST
+version=1
+humanName=Demo Öğrenci
+scoring=SHORT
+strategy=BASIC
+handNumber=1
+dealer=WEST
+trump=QS
+deal.NORTH=3C 5C 6C 8C TC JC QC 8H TH KH AH 8S JS
+deal.EAST=2C AC 2D 5D 6D 7D 9D 4H 9H 2S 5S TS AS
+deal.SOUTH=4C 7C 9C 4D TD JD QD 3H 5H 3S 4S 7S 9S
+deal.WEST=KC 3D 8D KD AD 2H 6H 7H JH QH 6S QS KS
+plays=N:AH E:4H S:3H W:2H N:3C E:AC S:4C W:KC E:2D S:4D W:8D N:8S N:5C E:2C S:7C W:6S W:AD N:JS E:5D S:TD N:6C E:2S

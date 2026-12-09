@@ -1,0 +1,14 @@
+GT01 | Start with no save file | New-game dialog, no error | Dialog 'New game' shown | PASS
+GT02 | Empty name, Start game | Red message 'Player name must not be empty.' | Label: 'Player name must not be empty.', dialog still open: true | PASS
+GT04 | Click a card while a computer is to play | Status 'Please wait - it is X's turn.' | Status: 'Please wait - it is West's turn.'; hand 12 -> 12 | PASS
+GT03 | Click 10♣ when able to follow suit | Status 'Illegal move: You must follow suit...'; card stays | Status: 'Illegal move: You must follow suit: play a diamonds card (♦).'; hand 12 -> 12 | PASS
+GT05 | 'Show selected trick' with no row selected | Error 'Select a trick in the table first.' | Dialog: 'Select a trick in the table first.' | PASS
+GT06 | Sort by Winner, select first view row, show details | Details of the trick in that row (model row 2) | View row 0 -> trick 2; all 4 cards shown: true | PASS
+GT07 | Save, start program again, answer Yes | Same hand, turn and score | Status 'Game saved to /tmp/gh/CS2001Whist/whist-save.txt'; restored hand equal: true | PASS
+GT08 | Play a card, close window, choose Cancel | Save/Discard/Cancel dialog; window stays open | Dialog: 'The current game has unsaved changes. Save before you exit?'; window open: true | PASS
+GT10 | Load game, press Cancel in file dialog | Status 'Open cancelled.'; game unchanged | Status: 'Open cancelled.'; same game object: true | PASS
+GT09 | Open sample-data/malformed_duplicate_card.txt | Error dialog; current game unchanged | Dialog: 'This file is not a valid whist save file. Invalid save data: Card dealt twice: 2C'; game unchanged: true | PASS
+GT11 | Play to the end of hand 1 | Summary dialog; score row added; next dealer deals | 'Hand 1: North-South 7 tricks, East-West 6 tricks. North-South scores 1 point.' ; score rows 1; now hand 2 dealt by NORTH | PASS
+GT12 | Resize window to minimum (900x600) | Buttons and tabs remain visible/usable | New game=true Save game=true Load game=true Rules and help=true | PASS
+GT13 | Open sample-data/sample_hand3.txt | Hand 3, score N-S 0 / E-W 3, your turn | Hand '3', score 'N-S 0   E-W 3   (target 5)', turn SOUTH | PASS
+13 passed, 0 failed, 13 total

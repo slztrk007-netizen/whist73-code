@@ -1,0 +1,16 @@
+# Whist save file - UTF-8 - do not edit by hand
+format=CS2001-WHIST
+version=1
+humanName=Demo Player
+scoring=SHORT
+strategy=BASIC
+history.1=H,5,8
+history.2=S,6,7
+handNumber=3
+dealer=EAST
+trump=JC
+deal.NORTH=3C 7C TC KC 9D 4H TH 3S 4S 7S 9S JS KS
+deal.EAST=6C JC QC 2D 6D 7D QD AD 2H 6H 9H JH KH
+deal.SOUTH=4C 5C 8C 9C AC 3D 5D 3H AH 2S 6S 8S QS
+deal.WEST=2C 4D 8D TD JD KD 5H 7H 8H QH 5S TS AS
+plays=
