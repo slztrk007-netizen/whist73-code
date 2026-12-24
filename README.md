@@ -1,6 +1,6 @@
 # CS2001 Term Project – Whist (Java Swing)
 
-**Group:** G__  **Students:** _Name Surname (ID)_ and _Name Surname (ID)_
+**Group:** 73  **Students:** Ümmühan Şeyma ÇOBAN (250201030) and Sıla ÖZTÜRK (240201077)
 
 A classic four-player whist card game. You play South with a computer partner (North)
 against two computer opponents (East and West).
@@ -56,9 +56,10 @@ On a Linux server without a screen prefix the command with `xvfb-run -a`.
 ```
 src/main/java/whist/
   WhistApp.java     entry point (starts Swing on the event-dispatch thread)
-  model/            Card, Rank, Suit, Hand, Trick, Seat, Partnership, PlayContext, IllegalMoveException
+  model/            Card, Rank, Suit, Deck, Hand, Trick, Seat, Partnership, PlayContext, IllegalMoveException
   rules/            PlayRule, FollowSuitRule, TrickRanking, TrumpRanking, ScoringRule,
-                    TricksOverSixScoring, ShortWhistScoring, LongWhistScoring, RuleCatalog
+                    TricksOverSixScoring, ShortWhistScoring, LongWhistScoring,
+                    QuickWhistScoring, RuleCatalog
   player/           Player (abstract), HumanPlayer, ComputerPlayer, PlayStrategy, BasicStrategy, RandomStrategy
   logic/            TrickGame (abstract), WhistGame, PlayResult, HandResult, PlayRecord
   persistence/      GameStore, TextGameStore, SaveFormatException
