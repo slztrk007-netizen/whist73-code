@@ -1,51 +1,38 @@
-digraph UML {
-  rankdir=BT; fontname="Helvetica"; nodesep=0.35; ranksep=0.55;
-  node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#fdfdf6"];
-  edge [fontname="Helvetica", fontsize=9];
-
-  TrickGame [label="{«abstract»\nTrickGame|- players: Map\<Seat,Player\>\l- currentTrick: Trick\l- completedTricks: List\<Trick\>\l- playLog: List\<PlayRecord\>\l- turn: Seat\l|+ playCard(Seat, Card): PlayResult\l+ playTurn(): PlayResult\l+ legalCards(Seat): List\<Card\>\l# beginHand(Seat)\l+ getTrumpSuit(): Suit «abstract»\l# tricksPerHand(): int «abstract»\l# onHandCompleted(): HandResult «abstract»\l}", fillcolor="#e8f1ee"];
-  WhistGame [label="{WhistGame|- dealer: Seat\l- trumpCard: Card\l- handNumber: int\l- handHistory: List\<HandResult\>\l|+ create(...): WhistGame\l+ dealNewHand()\l+ restore(...): WhistGame\l+ getScore(Partnership): int\l}"];
-  Player [label="{«abstract»\nPlayer|- name: String\l- seat: Seat\l- hand: Hand\l|+ selectCard(PlayContext): Card «abstract»\l+ needsUserInput(): boolean «abstract»\l+ getTypeLabel(): String «abstract»\l}", fillcolor="#e8f1ee"];
-  HumanPlayer [label="{HumanPlayer|- pendingChoice: Card\l|+ choose(Card)\l+ selectCard(PlayContext): Card\l}"];
-  ComputerPlayer [label="{ComputerPlayer|- strategy: PlayStrategy\l|+ selectCard(PlayContext): Card\l}"];
-
-  PlayStrategy [label="{«interface»\nPlayStrategy|+ getId(): String\l+ choose(PlayContext): Card\l}", fillcolor="#eef0fb"];
-  BasicStrategy [label="{BasicStrategy|+ choose(PlayContext): Card\l}"];
-  RandomStrategy [label="{RandomStrategy|- random: Random\l|+ choose(PlayContext): Card\l}"];
-  ScoringRule [label="{«interface»\nScoringRule|+ getId(): String\l+ getTargetScore(): int\l+ pointsFor(int): int\l+ isGameWon(int): boolean\l}", fillcolor="#eef0fb"];
-  TricksOverSix [label="{«abstract»\nTricksOverSixScoring|+ pointsFor(int): int\l}", fillcolor="#e8f1ee"];
-  ShortWhist [label="{ShortWhistScoring|target = 5\l}"];
-  LongWhist [label="{LongWhistScoring|target = 10\l}"];
-  PlayRule [label="{«interface»\nPlayRule|+ validate(Hand, Trick, Card)\l+ legalCards(Hand, Trick)\l}", fillcolor="#eef0fb"];
-  FollowSuitRule [label="{FollowSuitRule}"];
-  TrickRanking [label="{«interface»\nTrickRanking|+ winnerOf(Trick, Suit): Seat\l+ currentLeader(Trick, Suit): Seat\l}", fillcolor="#eef0fb"];
-  TrumpRanking [label="{TrumpRanking}"];
-
-  Hand [label="{Hand|- cards: List\<Card\>\l|+ add(Card)\l+ remove(Card)\l+ getCards(): List (read-only)\l}"];
-  Trick [label="{Trick|- leader: Seat\l- plays: Map\<Seat,Card\>\l- winner: Seat\l}"];
-  Card [label="{Card|- rank: Rank\l- suit: Suit\l|+ code(): String\l+ parse(String): Card\l}"];
-  GameStore [label="{«interface»\nGameStore|+ save(WhistGame, Path)\l+ load(Path): WhistGame\l}", fillcolor="#eef0fb"];
-  TextGameStore [label="{TextGameStore|+ encode(WhistGame): String\l+ decode(String): WhistGame\l}"];
-  MainFrame [label="{MainFrame (gui)|- game: WhistGame\l- store: GameStore\l|- ActionHandler (private inner, ActionListener)\l}", fillcolor="#fbf1e6"];
-  TablePanel [label="{TablePanel (gui)|- CardMouseHandler (private inner)\l}", fillcolor="#fbf1e6"];
-
-  // inheritance
-  edge [arrowhead=empty, style=solid];
-  WhistGame -> TrickGame; HumanPlayer -> Player; ComputerPlayer -> Player;
-  ShortWhist -> TricksOverSix; LongWhist -> TricksOverSix;
-  // realization
-  edge [arrowhead=empty, style=dashed];
-  BasicStrategy -> PlayStrategy; RandomStrategy -> PlayStrategy;
-  TricksOverSix -> ScoringRule; FollowSuitRule -> PlayRule; TrumpRanking -> TrickRanking;
-  TextGameStore -> GameStore;
-  // composition / association
-  edge [arrowhead=vee, style=solid, arrowtail=diamond, dir=both];
-  TrickGame -> Player [label="4", taillabel=" ", arrowtail=diamond];
-  Player -> Hand [label="1"];
-  TrickGame -> Trick [label="0..13"];
-  Hand -> Card [label="0..13", arrowtail=odiamond];
-  edge [arrowtail=none, dir=forward, arrowhead=vee];
-  TrickGame -> PlayRule; TrickGame -> TrickRanking; WhistGame -> ScoringRule;
-  ComputerPlayer -> PlayStrategy;
-  MainFrame -> WhistGame; MainFrame -> GameStore; MainFrame -> TablePanel [arrowtail=diamond, dir=both];
+digraph U {
+ rankdir=BT; ranksep=0.55; nodesep=0.3;
+ node [shape=record, fontname="DejaVu Sans", fontsize=11, style=filled, fillcolor="#fdfdf6"];
+ edge [fontname="DejaVu Sans", fontsize=10];
+ Card [label="{Card|- rank: Rank\l- suit: Suit\l|+ code(): String\l+ parse(String): Card\l}"];
+ Hand [label="{Hand|- cards: List\<Card\>\l|+ add(Card)\l+ remove(Card)\l+ getCards(): List (copy)\l}"];
+ Trick [label="{Trick|- leader: Seat\l- winner: Seat\l- plays (seats, cards)\l}"];
+ Player [fillcolor="#e8f0ec", label="{«abstract»\nPlayer|- name: String\l- seat: Seat\l- hand: Hand\l|+ selectCard(PlayContext): Card «abstract»\l+ needsUserInput(): boolean «abstract»\l+ getTypeLabel(): String «abstract»\l}"];
+ HumanPlayer [label="{HumanPlayer|- pendingChoice: Card\l|+ choose(Card)\l+ selectCard(PlayContext): Card\l}"];
+ ComputerPlayer [label="{ComputerPlayer|- strategy: PlayStrategy\l|+ selectCard(PlayContext): Card\l}"];
+ PlayStrategy [fillcolor="#eef0fb", label="{«interface»\nPlayStrategy|+ getId(): String\l+ choose(PlayContext): Card\l}"];
+ BasicStrategy [label="{BasicStrategy|+ choose(PlayContext): Card\l}"];
+ RandomStrategy [label="{RandomStrategy|- random: Random\l|+ choose(PlayContext): Card\l}"];
+ TrickRanking [fillcolor="#eef0fb", label="{«interface»\nTrickRanking|+ winnerOf(Trick, Suit): Seat\l+ currentLeader(Trick, Suit): Seat\l}"];
+ PlayRule [fillcolor="#eef0fb", label="{«interface»\nPlayRule|+ validate(Hand, Trick, Card)\l+ legalCards(Hand, Trick): List\l}"];
+ TrumpRanking; FollowSuitRule;
+ TrickGame [fillcolor="#e8f0ec", label="{«abstract»\nTrickGame|- players\l- currentTrick: Trick\l- completedTricks: List\<Trick\>\l- playLog: List\<PlayRecord\>\l- turn: Seat\l|+ playCard(Seat, Card): PlayResult\l+ playTurn(): PlayResult\l+ legalCards(Seat): List\l# beginHand(Seat)\l+ getTrumpSuit(): Suit «abstract»\l# tricksPerHand(): int «abstract»\l# onHandCompleted(): HandResult «abstract»\l}"];
+ WhistGame [label="{WhistGame|- dealer: Seat\l- trumpCard: Card\l- handNumber: int\l- handHistory: List\<HandResult\>\l|+ create(...): WhistGame\l+ dealNewHand()\l+ restore(...): WhistGame\l+ getScore(Partnership): int\l}"];
+ ScoringRule [fillcolor="#eef0fb", label="{«interface»\nScoringRule|+ getId(): String\l+ getTargetScore(): int\l+ pointsFor(int): int\l+ isGameWon(int): boolean\l}"];
+ TricksOverSixScoring [fillcolor="#e8f0ec", label="{«abstract»\nTricksOverSixScoring|+ pointsFor(int): int\l}"];
+ ShortWhistScoring [label="{ShortWhistScoring|target = 5\l}"];
+ LongWhistScoring [label="{LongWhistScoring|target = 10\l}"];
+ QuickWhistScoring [label="{QuickWhistScoring|target = 3\l}"];
+ GameStore [fillcolor="#eef0fb", label="{«interface»\nGameStore|+ save(WhistGame, Path)\l+ load(Path): WhistGame\l}"];
+ TextGameStore [label="{TextGameStore|+ encode(WhistGame): String\l+ decode(String): WhistGame\l}"];
+ MainFrame [fillcolor="#fbeee4", label="{MainFrame (gui)|- game: WhistGame\l- store: GameStore\l|- ActionHandler (private inner)\l}"];
+ TablePanel [fillcolor="#fbeee4", label="{TablePanel (gui)|- CardMouseHandler (private inner)\l}"];
+ edge [arrowhead=onormal]; HumanPlayer->Player; ComputerPlayer->Player; WhistGame->TrickGame; ShortWhistScoring->TricksOverSixScoring; LongWhistScoring->TricksOverSixScoring; QuickWhistScoring->TricksOverSixScoring;
+ edge [style=dashed]; BasicStrategy->PlayStrategy; RandomStrategy->PlayStrategy; TrumpRanking->TrickRanking; FollowSuitRule->PlayRule; TricksOverSixScoring->ScoringRule; TextGameStore->GameStore;
+ edge [style=solid, arrowhead=vee];
+ ComputerPlayer->PlayStrategy; TrickGame->TrickRanking; TrickGame->PlayRule; WhistGame->ScoringRule; MainFrame->WhistGame; MainFrame->GameStore;
+ edge [dir=both, arrowhead=vee];
+ Player->Hand [dir=both, arrowtail=diamond, label="1"];
+ Hand->Card [arrowtail=odiamond, label="0..13"];
+ TrickGame->Player [arrowtail=diamond, label="4", constraint=false];
+ TrickGame->Trick [arrowtail=diamond, label="0..13"];
+ MainFrame->TablePanel [arrowtail=diamond];
 }

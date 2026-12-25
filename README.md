@@ -1,6 +1,6 @@
 # CS2001 Term Project – Whist (Java Swing)
 
-**Group:** 73  **Students:** Ümmü Şeyma ÇOBAN (250201030) and Sıla ÖZTÜRK (240201077)
+**Group:** 73  **Students:** Ümmü Şeyma ÇOBAN and Sıla ÖZTÜRK
 
 A classic four-player whist card game. You play South with a computer partner (North)
 against two computer opponents (East and West).
