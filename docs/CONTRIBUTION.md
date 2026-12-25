@@ -1,4 +1,4 @@
-# Contribution table (fill in with your real division of work)
+# Contribution table 
 
 | Task or module | Main contributor | Reviewer | Evidence |
 |---|---|---|---|
