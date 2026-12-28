@@ -240,12 +240,16 @@ public final class GuiWorkflowTest {
         screenshot("gt11_hand_finished.png");
         closeDialog(d11, "OK");
         sleep(500);
+        // A big score can end the game in the first hand: answer "No", and no new hand is dealt.
+        JDialog gameOver = findDialog("Game over");
+        if (gameOver != null) closeDialog(gameOver, "No");
+        int expectedHand = gameOver == null ? handNo + 1 : handNo;
         int rows = onEdt(() -> ((JTable) field(f, "scoreTable")).getRowCount());
         int newHand = onEdt(g2::getHandNumber);
         Seat newDealer = onEdt(g2::getDealer);
         record("GT11", "Play to the end of hand " + handNo, "Summary dialog; score row added; next dealer deals",
                 "'" + m11.trim() + "' ; score rows " + rows + "; now hand " + newHand + " dealt by " + newDealer,
-                m11.contains("tricks") && rows == handNo && newHand == handNo + 1);
+                m11.contains("tricks") && rows == handNo && newHand == expectedHand);
 
         // GT12 minimum size
         onEdt(() -> { f.setSize(f.getMinimumSize()); f.validate(); return null; });
@@ -332,7 +336,10 @@ public final class GuiWorkflowTest {
     private static void invoke(MainFrame f, String method, Card c) throws Exception {
         Method m = MainFrame.class.getDeclaredMethod(method, Card.class);
         m.setAccessible(true);
-        onEdt(() -> m.invoke(f, c));
+        // invokeLater: the last card of a hand opens a modal dialog, which would block invokeAndWait.
+        SwingUtilities.invokeLater(() -> {
+            try { m.invoke(f, c); } catch (ReflectiveOperationException e) { throw new IllegalStateException(e); }
+        });
         sleep(150);
     }
 
